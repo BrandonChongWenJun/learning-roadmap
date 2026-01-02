@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Learning Roadmap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for Icons (using CDN for simplicity) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dark-theme">
+
+    <div id="app">
+        <!-- Navigation / Header -->
+        <header class="app-header">
+            <h1><i class="fa-solid fa-graduation-cap"></i> Learning Roadmap</h1>
+            <button id="reset-btn" class="btn btn-danger" onclick="app.resetProgress()"><i
+                    class="fa-solid fa-rotate-left"></i> Reset Progress</button>
+        </header>
+
+        <!-- Main Tree View -->
+        <main id="tree-view" class="view active">
+            <div class="tree-container">
+                <div class="tree" id="roadmap-tree">
+                    <!-- Tree content injected by JS -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Topic Detail View -->
+        <main id="detail-view" class="view hidden">
+            <div class="detail-container">
+                <div class="detail-header">
+                    <button class="btn btn-secondary" onclick="app.showTreeView()"><i
+                            class="fa-solid fa-arrow-left"></i> Back to Roadmap</button>
+                    <div class="topic-info">
+                        <h2 id="detail-title">Topic Title</h2>
+                        <div class="progress-wrapper">
+                            <div class="progress-bar-container">
+                                <div id="detail-progress-bar" class="progress-bar-fill"></div>
+                            </div>
+                            <span id="detail-progress-text">0% Completed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="prerequisites-section" class="prerequisites-section hidden">
+                    <h3><i class="fa-solid fa-link"></i> Prerequisites</h3>
+                    <ul id="prerequisites-list"></ul>
+                </div>
+
+                <div class="items-section">
+                    <table class="topic-table">
+                        <thead>
+                            <tr>
+                                <th class="col-status">Status</th>
+                                <th class="col-star">Star</th>
+                                <th class="col-item">Item</th>
+                                <th class="col-difficulty">Difficulty</th>
+                                <th class="col-resources">Resources</th>
+                                <th class="col-actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="items-table-body">
+                            <!-- Items injected by JS -->
+                        </tbody>
+                    </table>
+
+                    <div class="add-item-form">
+                        <h3>Add New Learning Item</h3>
+                        <form id="add-item-form" onsubmit="event.preventDefault(); app.handleAddItem();">
+                            <div class="form-group">
+                                <input type="text" id="new-item-name" placeholder="Item/Problem Name" required>
+                            </div>
+                            <div class="form-group">
+                                <select id="new-item-difficulty">
+                                    <option value="Easy">Easy</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="Hard">Hard</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="new-item-link" placeholder="Resource Link (Optional)">
+                            </div>
+                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add
+                                Item</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals could go here if needed, keeping it simple for now -->
+
+    <!-- Custom Modal -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal">
+            <h3 id="modal-title">Title</h3>
+            <div id="modal-body" class="modal-body">
+                <!-- Content or Input injected here -->
+            </div>
+            <div class="modal-actions">
+                <button id="modal-cancel-btn" class="btn btn-secondary">Cancel</button>
+                <button id="modal-confirm-btn" class="btn btn-primary">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
