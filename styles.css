@@ -146,15 +146,14 @@ body {
 
 /* Tree Visualization (CSS Org Chart Style) */
 .tree-container {
-    display: flex;
-    justify-content: center;
     overflow-x: auto;
     padding: 20px 0;
 }
 
 .tree {
-    display: flex;
+    display: inline-flex;
     justify-content: center;
+    min-width: 100%;
 }
 
 .tree ul {
